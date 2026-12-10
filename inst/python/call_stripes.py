@@ -18,6 +18,7 @@ from rpy2.robjects import numpy2ri
 import importlib.resources
 import csv 
 import gc 
+from statsmodels.stats.multitest import multipletests
 
 # hicstraw install
 try:
@@ -409,6 +410,19 @@ def get_stripe_result(stripe_candidates_info, diag_mat, direction_mat, rowsum_sm
         else:
             res['pass'] = (res['p_value'] < threshold_p_value_stripe) 
 
+    # calculate FDR q_value 
+    if len(stripe_result) > 0:
+        p_vals = np.array([res['p_value'] for res in stripe_result], dtype=float)
+        q_vals = np.full_like(p_vals, np.nan, dtype=float)
+        valid = ~np.isnan(p_vals)
+
+    if np.any(valid):
+        _, q_valid, _, _ = multipletests(p_vals[valid], method='fdr_bh')
+        q_vals[valid] = q_valid
+
+    for res, q_val in zip(stripe_result, q_vals):
+        res['q_value'] = float(q_val) if not np.isnan(q_val) else np.nan
+
 
     return stripe_result
 
@@ -483,6 +497,7 @@ def save_stripe_result_all(stripe_result_list, signal_p_path, output_path, chrom
             'stripe_width',
             'stripe_length',
             'p_value_stripe',
+            'q_value_stripe',
             'direction',
             'count',
             'mu',
@@ -501,6 +516,7 @@ def save_stripe_result_all(stripe_result_list, signal_p_path, output_path, chrom
             stripe_length_range = f'{length_range_tmp[0]}-{length_range_tmp[-1]}'
             stripe_length = stripe.get('length') * resolution
             p_value_stripe = stripe.get('p_value')
+            q_value_stripe = stripe.get('q_value')
             direction = stripe.get('direction')
             pass_flag = stripe.get('pass')
             pixels = stripe.get('pixels', [])  # [(idx1, idx2), (idx1, idx2), ...]
@@ -520,6 +536,7 @@ def save_stripe_result_all(stripe_result_list, signal_p_path, output_path, chrom
                         str(stripe_width),
                         str(stripe_length),
                         str(p_value_stripe),
+                        str(q_value_stripe),
                         str(direction),
                         str(pixel_info['count']),
                         str(pixel_info['mu']),

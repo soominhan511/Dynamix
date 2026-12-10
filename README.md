@@ -43,7 +43,7 @@ devtools::install_github("soominhan511/Dynamix")
 
 1. **Hi-C Data:** Prepare your `.hic` file. (e.g., [`4DNFI1UEG1HD.hic`](https://data.4dnucleome.org/files-processed/4DNFI1UEG1HD/))
 2. **Mappability File:** Download the mappability bigWig file (`wgEncodeCrgMapabilityAlign50mer.bigWig`) from the UCSC Genome Browser:
-   * [UCSC Mappability Download Link](https://hgdownload.cse.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeMapability/)
+   * [UCSC Mappability Download Link](https://hgdownload.gi.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeMapability/)
 
 ---
 

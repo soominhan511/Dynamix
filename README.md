@@ -71,17 +71,16 @@ Call_Stripes(
 - **File Name:** `MyDir/chr12_stripes.bedpe`
 - **Description:** This file includes all pixel interactions (i,j) located inside identified chromatin stripes.
 
-| chr | start1 | end1 | start2 | end2 | stripe_number | stripe_width_range | stripe_length_range | stripe_width | stripe_length | p_value_stripe | direction | count | mu | signal_p | p_value_NB_MIX | pass |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| chr12 | 520001 | 530000.0 | 660001 | 670000.0 | 1 | 520000-610000 | 660000-2000000 | 90000 | 1340000 | 7.10e-05 | 5_prime | 35 | 127.33 | 0.0849 | 0.8918 | True |
-| chr12 | 520001 | 530000.0 | 670001 | 680000.0 | 1 | 520000-610000 | 660000-2000000 | 90000 | 1340000 | 7.10e-05 | 5_prime | 33 | 122.40 | 0.0830 | 0.8951 | True |
-| chr12 | 520001 | 530000.0 | 680001 | 690000.0 | 1 | 520000-610000 | 660000-2000000 | 90000 | 1340000 | 7.10e-05 | 5_prime | 23 | 111.53 | 0.0596 | 0.9325 | True |
-| chr12 | 520001 | 530000.0 | 690001 | 700000.0 | 1 | 520000-610000 | 660000-2000000 | 90000 | 1340000 | 7.10e-05 | 5_prime | 27 | 107.94 | 0.0759 | 0.9070 | True |
-| chr12 | 520001 | 530000.0 | 700001 | 710000.0 | 1 | 520000-610000 | 660000-2000000 | 90000 | 1340000 | 7.10e-05 | 5_prime | 26 | 95.97 | 0.0837 | 0.8940 | True |
-| chr12 | 520001 | 530000.0 | 710001 | 720000.0 | 1 | 520000-610000 | 660000-2000000 | 90000 | 1340000 | 7.10e-05 | 5_prime | 31 | 93.61 | 0.1055 | 0.8544 | True |
-| chr12 | 520001 | 530000.0 | 720001 | 730000.0 | 1 | 520000-610000 | 660000-2000000 | 90000 | 1340000 | 7.10e-05 | 5_prime | 37 | 91.21 | 0.1317 | 0.8023 | True |
-| chr12 | 520001 | 530000.0 | 730001 | 740000.0 | 1 | 520000-610000 | 660000-2000000 | 90000 | 1340000 | 7.10e-05 | 5_prime | 43 | 85.84 | 0.1638 | 0.7335 | True |
-| chr12 | 520001 | 530000.0 | 740001 | 750000.0 | 1 | 520000-610000 | 660000-2000000 | 90000 | 1340000 | 7.10e-05 | 5_prime | 25 | 82.81 | 0.0951 | 0.8738 | True |
+| chr | start1 | end1 | start2 | end2 | stripe_number | stripe_width_range | stripe_length_range | stripe_width | stripe_length | p_value_stripe | q_value_stripe | direction | count | mu | signal_p | p_value_NB_MIX | pass |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| chr12 | 520001 | 530000.0 | 660001 | 670000.0 | 1 | 520000-610000 | 660000-2000000 | 90000 | 1340000 | 7.10e-05 | 1.33e-04 | 5_prime | 35 | 127.33 | 0.0849 | 0.8918 | True |
+| chr12 | 520001 | 530000.0 | 670001 | 680000.0 | 1 | 520000-610000 | 660000-2000000 | 90000 | 1340000 | 7.10e-05 | 1.33e-04 | 5_prime | 33 | 122.40 | 0.0830 | 0.8951 | True |
+| chr12 | 520001 | 530000.0 | 680001 | 690000.0 | 1 | 520000-610000 | 660000-2000000 | 90000 | 1340000 | 7.10e-05 | 1.33e-04 | 5_prime | 23 | 111.53 | 0.0596 | 0.9325 | True |
+| chr12 | 520001 | 530000.0 | 690001 | 700000.0 | 1 | 520000-610000 | 660000-2000000 | 90000 | 1340000 | 7.10e-05 | 1.33e-04 | 5_prime | 27 | 107.94 | 0.0759 | 0.9070 | True |
+| chr12 | 520001 | 530000.0 | 700001 | 710000.0 | 1 | 520000-610000 | 660000-2000000 | 90000 | 1340000 | 7.10e-05 | 1.33e-04 | 5_prime | 26 | 95.97 | 0.0837 | 0.8940 | True |
+| chr12 | 520001 | 530000.0 | 710001 | 720000.0 | 1 | 520000-610000 | 660000-2000000 | 90000 | 1340000 | 7.10e-05 | 1.33e-04 | 5_prime | 31 | 93.61 | 0.1055 | 0.8544 | True |
+| chr12 | 520001 | 530000.0 | 720001 | 730000.0 | 1 | 520000-610000 | 660000-2000000 | 90000 | 1340000 | 7.10e-05 | 1.33e-04 | 5_prime | 37 | 91.21 | 0.1317 | 0.8023 | True |
+
 
 **Column Description:**
 - `chr`: Chromosome name
@@ -95,6 +94,7 @@ Call_Stripes(
 - `stripe_width`: Stripe width (all interactions within the same stripe share this value).
 - `stripe_length`: Stripe length (all interactions within the same stripe share this value).
 - `p_value_stripe`: P value for stripe (all interactions within a stripe share this value)
+- `q_value_stripe`: Benjamini–Hochberg FDR-adjusted q-value for each stripe (all interactions within a stripe share this value)
 - `direction`: `5_prime` for 5' stripes, `3_prime` for 3' stripes. (all interactions within the same stripe share this value).
 - `count`: Raw Hi-C contact count for interaction (i,j)
 - `mu`: Expected count of interaction (i,j)

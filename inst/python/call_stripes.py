@@ -404,12 +404,6 @@ def get_stripe_result(stripe_candidates_info, diag_mat, direction_mat, rowsum_sm
                               'width' : stripe_info['width'], 'length' : stripe_length, 'p_value' : stripe_p_value})
 
     
-    for res in stripe_result:
-        if res['length']*resolution < 6e4:
-            res['pass'] = (res['p_value'] < threshold_p_value_stripe**2) 
-        else:
-            res['pass'] = (res['p_value'] < threshold_p_value_stripe) 
-
     # calculate FDR q_value 
     if len(stripe_result) > 0:
         p_vals = np.array([res['p_value'] for res in stripe_result], dtype=float)
@@ -423,6 +417,15 @@ def get_stripe_result(stripe_candidates_info, diag_mat, direction_mat, rowsum_sm
     for res, q_val in zip(stripe_result, q_vals):
         res['q_value'] = float(q_val) if not np.isnan(q_val) else np.nan
 
+    # stripe pass filter
+    for res in stripe_result:
+        if res['q_value'] < 0.05:
+            if res['length']*resolution < 6e4:
+                res['pass'] = (res['p_value'] < threshold_p_value_stripe**2) 
+            else:
+                res['pass'] = (res['p_value'] < threshold_p_value_stripe) 
+        else:
+            res['pass'] = False
 
     return stripe_result
 

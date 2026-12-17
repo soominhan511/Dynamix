@@ -142,7 +142,7 @@ If you execute the script as shown above, the stripes are obtained automatically
     - The baseline score to subtract from the score vector to determine stripe length (denoted as `δ` in [Han, 2026]).
 11. **threshold_p_value_stripe** `5e-3`
     - The threshold p-value to filter passed stripes.
-    - The `pass` column (e.g., in `chr12_stripes.bedpe`) becomes `TRUE` if the following conditions are met:
+    - The `pass` column (e.g., in `chr12_stripes.bedpe`) is set to `TRUE` when `q < 0.05` **and** the stripe satisfies the length-dependent `p`-value threshold:
       - `p < (threshold_p_value_stripe)^2` for stripes of length shorter than 60 kbp.
       - `p < threshold_p_value_stripe` for stripes of length 60 kbp or longer.
 
